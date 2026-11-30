@@ -1,4 +1,5 @@
 ﻿using Rest.Application.Validation;
+using Rest.Domain.Entities.Enums;
 using System.ComponentModel.DataAnnotations;
 
 namespace Rest.Application.Dtos.ProductDtos
@@ -57,5 +58,10 @@ namespace Rest.Application.Dtos.ProductDtos
         /// Category ID of the product
         /// </summary>
         public int CategoryId { get; set; }
+
+        /// <summary>
+        /// How the dish is served; drives the Home page visual treatment
+        /// </summary>
+        public ServingStyle ServingStyle { get; set; } = ServingStyle.None;
     }
 }

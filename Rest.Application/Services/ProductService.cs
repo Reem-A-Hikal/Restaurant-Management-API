@@ -103,7 +103,8 @@ namespace Rest.Application.Services
                 discountPercent: dto.DiscountPercent,
                 isPromoted: dto.IsPromoted,
                 nameAr: dto.NameAr,
-                descriptionAr: dto.DescriptionAr);
+                descriptionAr: dto.DescriptionAr,
+                servingStyle: dto.ServingStyle);
 
             await _unitOfWork.ProductRepository.AddAsync(product);
             await _unitOfWork.SaveChangesAsync();
@@ -155,6 +156,9 @@ namespace Rest.Application.Services
                 if (dto.IsPromoted.Value) product.Promote();
                 else product.Unpromote();
             }
+
+            if (dto.ServingStyle.HasValue)
+                product.SetServingStyle(dto.ServingStyle.Value);
 
             if (dto.Status.HasValue && dto.Status.Value != product.Status)
             {

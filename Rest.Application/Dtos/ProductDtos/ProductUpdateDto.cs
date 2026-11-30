@@ -20,6 +20,7 @@ namespace Rest.Application.Dtos.ProductDtos
         public int? PreparationTime { get; set; }
         public int? Calories { get; set; }
         public int? CategoryId { get; set; }
+        public ServingStyle? ServingStyle { get; set; }
         public bool? IsPromoted { get; set; }
         public decimal? DiscountPercent { get; set; }
         public decimal? AllowedDiscountPercent { get; set; }

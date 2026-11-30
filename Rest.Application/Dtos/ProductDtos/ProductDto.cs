@@ -69,5 +69,7 @@ namespace Rest.Application.Dtos.ProductDtos
         /// The ID of the category to which the product belongs
         /// </summary>
         public int CategoryId { get; set; }
+
+        public ServingStyle ServingStyle { get; set; }
     }
 }

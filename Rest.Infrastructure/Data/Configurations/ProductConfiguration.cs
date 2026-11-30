@@ -56,6 +56,12 @@ namespace Rest.Infrastructure.Data.Configurations
                    .HasColumnType("nvarchar(20)")
                    .IsRequired();
 
+            builder.Property(p => p.ServingStyle)
+                   .HasConversion<string>()
+                   .HasColumnType("nvarchar(20)")
+                   .HasDefaultValue(ServingStyle.None)
+                   .IsRequired();
+
             builder.HasIndex(p => new { p.Name, p.CategoryId })
                    .IsUnique()
                    .HasDatabaseName("IX_Products_Name_CategoryId");

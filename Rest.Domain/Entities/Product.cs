@@ -20,6 +20,7 @@ namespace Rest.Domain.Entities
         public decimal DiscountPercent { get; private set; }
         public decimal AllowedDiscountPercent { get; private set; }
         public int CategoryId { get; private set; }
+        public ServingStyle ServingStyle { get; private set; } = ServingStyle.None;
 
         // Navigation properties
         public virtual Category? Category { get; set; }
@@ -39,11 +40,13 @@ namespace Rest.Domain.Entities
             decimal discountPercent = 0,
             bool isPromoted = false,
             string? nameAr = null,
-            string? descriptionAr = null)
+            string? descriptionAr = null,
+            ServingStyle servingStyle = ServingStyle.None)
         {
             ValidateName(name);
             ValidatePrice(price);
             ValidateDiscount(discountPercent, allowedDiscountPercent);
+            ValidateServingStyle(servingStyle);
 
             return new Product
             {
@@ -59,6 +62,7 @@ namespace Rest.Domain.Entities
                 AllowedDiscountPercent = allowedDiscountPercent,
                 DiscountPercent = discountPercent,
                 IsPromoted = isPromoted,
+                ServingStyle = servingStyle,
                 Status = ProductStatus.Available
             };
         }
@@ -110,6 +114,11 @@ namespace Rest.Domain.Entities
 
         public void Promote() => IsPromoted = true;
         public void Unpromote() => IsPromoted = false;
+        public void SetServingStyle(ServingStyle servingStyle)
+        {
+            ValidateServingStyle(servingStyle);
+            ServingStyle = servingStyle;
+        }
 
         public void Activate()
         {
@@ -144,6 +153,12 @@ namespace Rest.Domain.Entities
         #region Validation
         private const int NameMaxLength = 100;
         private const int DescriptionMaxLength = 1000;
+
+        private static void ValidateServingStyle(ServingStyle servingStyle)
+        {
+            if (!Enum.IsDefined(servingStyle))
+                throw new ValidationException("Invalid serving style.");
+        }
 
         private static void ValidateName(string name)
         {
